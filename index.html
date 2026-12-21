@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТАЙНЫЙ САНТА 2027 — НОВОГОДНИЙ СКАМ-ПОРТАЛ</title>
+  <style>
+    :root {
+      --bg: #0c0424;
+      --bg2: #17083b;
+      --card: rgba(23, 8, 59, 0.92);
+      --neon-pink: #ff2ed1;
+      --neon-cyan: #00f5ff;
+      --neon-lime: #aaff00;
+      --neon-gold: #ffd400;
+      --danger: #ff3b5c;
+      --text: #fff8ff;
+      --muted: #c8b8ff;
+      --border: 2px solid #00f5ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,46,209,0.22), transparent 36%),
+        radial-gradient(circle at 85% 15%, rgba(0,245,255,0.20), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(170,255,0,0.14), transparent 40%),
+        linear-gradient(160deg, #09021b 0%, #19063f 50%, #0d0b2f 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Бегущая строка сверху */
+    .marquee-wrap {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(90deg, #ff2ed1, #ffd400, #aaff00, #00f5ff, #ff2ed1);
+      color: #09021b;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 3px solid #fff;
+      padding: 6px 0;
+      text-transform: uppercase;
+    }
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 5;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 14px 80px;
+    }
+
+    /* Шапка */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(14, 5, 38, 0.9);
+      border: 3px solid var(--neon-pink);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 0 24px rgba(255,46,209,0.45), inset 0 0 14px rgba(0,245,255,0.2);
+      margin-bottom: 14px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(20px, 3.6vw, 31px);
+      line-height: 1.05;
+      color: var(--neon-gold);
+      text-shadow: 2px 2px 0 #ff2ed1, 0 0 16px rgba(255,212,0,0.65);
+    }
+    .brand small {
+      display: inline-block;
+      margin-top: 4px;
+      color: var(--neon-cyan);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border: 2px solid;
+      margin-left: 6px;
+    }
+    .mode-demo { background: rgba(255,212,0,0.18); border-color: var(--neon-gold); color: var(--neon-gold); }
+    .mode-live { background: rgba(170,255,0,0.18); border-color: var(--neon-lime); color: var(--neon-lime); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Кнопки */
+    button, .btn {
+      font-family: inherit;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 2px solid var(--neon-cyan);
+      background: linear-gradient(180deg, #2a0d69, #180640);
+      color: var(--text);
+      padding: 9px 13px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+    }
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(0,245,255,0.65);
+      filter: brightness(1.1);
+    }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #ff2ed1, #ff7b00);
+      border-color: #fff;
+      color: #fff;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.45);
+      box-shadow: 0 0 16px rgba(255,46,209,0.55);
+    }
+    .btn-lime {
+      background: linear-gradient(90deg, #77ff00, #00e676);
+      border-color: #fff;
+      color: #09021b;
+    }
+    .btn-gold {
+      background: linear-gradient(90deg, #ffd400, #ff9900);
+      border-color: #fff;
+      color: #09021b;
+    }
+    .btn-danger {
+      background: linear-gradient(90deg, #ff204e, #a0153e);
+      border-color: #ff99aa;
+      color: #fff;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    /* Навигация */
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    nav.tabs button {
+      flex: 1 1 130px;
+      background: rgba(20, 8, 52, 0.9);
+      border-color: #5c3dc4;
+      color: #e4d8ff;
+      padding: 11px 10px;
+    }
+    nav.tabs button.active {
+      background: linear-gradient(90deg, #00f5ff, #ff2ed1);
+      border-color: #fff;
+      color: #09021b;
+      box-shadow: 0 0 18px rgba(0,245,255,0.5);
+    }
+
+    /* Карточки */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--neon-cyan);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 0 22px rgba(0,245,255,0.18);
+      margin-bottom: 14px;
+    }
+    .card.pink { border-color: var(--neon-pink); box-shadow: 0 0 22px rgba(255,46,209,0.22); }
+    .card.gold { border-color: var(--neon-gold); box-shadow: 0 0 22px rgba(255,212,0,0.2); }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: var(--neon-gold);
+    }
+    .card h3 {
+      margin: 12px 0 8px;
+      font-size: 16px;
+      color: var(--neon-cyan);
+    }
+
+    /* Счётчики в лобби */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .stat-box {
+      background: rgba(0,0,0,0.35);
+      border: 2px dashed var(--neon-lime);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--neon-lime);
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Список участников */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      background: linear-gradient(135deg, rgba(255,46,209,0.25), rgba(0,245,255,0.2));
+      border: 2px solid var(--neon-pink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Формы */
+    label {
+      display: block;
+      margin: 10px 0 4px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--neon-cyan);
+    }
+    input[type="text"], input[type="password"], input[type="url"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid #6b4ce6;
+      background: #0d0424;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--neon-gold);
+      box-shadow: 0 0 10px rgba(255,212,0,0.4);
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Сообщения / алерты внутри страницы */
+    .toast-area {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 28px));
+    }
+    .toast {
+      background: #140530;
+      border: 2px solid var(--neon-cyan);
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+      animation: popIn 0.2s ease;
+    }
+    .toast.err { border-color: var(--danger); background: #2c0719; }
+    .toast.ok { border-color: var(--neon-lime); background: #0f2612; }
+    @keyframes popIn {
+      from { transform: translateY(12px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    /* Боковые всратые баннеры */
+    .ad-banner {
+      background: linear-gradient(135deg, #2b003b, #0d1642);
+      border: 3px dashed var(--neon-gold);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ad-tag {
+      display: inline-block;
+      background: var(--neon-gold);
+      color: #09021b;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .ad-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--neon-pink);
+      text-shadow: 1px 1px 0 #ffd400;
+      margin-bottom: 6px;
+    }
+    .ad-text { font-size: 12px; color: #f6eaff; margin-bottom: 8px; }
+    .runaway-box {
+      position: relative;
+      height: 46px;
+      margin-top: 6px;
+    }
+    #runawayBtn {
+      position: absolute;
+      left: 50%;
+      top: 4px;
+      transform: translateX(-50%);
+      transition: left 0.14s ease, top 0.14s ease;
+      white-space: nowrap;
+    }
+
+    /* Слот-машина */
+    .slot-machine {
+      background: linear-gradient(180deg, #36074a, #170426);
+      border: 4px solid var(--neon-gold);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 0 28px rgba(255,212,0,0.35), inset 0 0 20px rgba(255,46,209,0.28);
+      margin-top: 12px;
+    }
+    .reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .reel {
+      background: #09021b;
+      border: 3px solid var(--neon-cyan);
+      border-radius: 12px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      font-weight: 900;
+      font-size: clamp(13px, 2.2vw, 17px);
+      color: var(--neon-lime);
+      overflow: hidden;
+      text-align: center;
+      word-break: break-word;
+    }
+    .reel.spinning {
+      animation: pulseSpin 0.14s infinite alternate;
+      border-color: var(--neon-pink);
+      color: var(--neon-gold);
+    }
+    @keyframes pulseSpin {
+      from { transform: translateY(-2px); filter: blur(0.6px); }
+      to { transform: translateY(2px); filter: blur(0px); }
+    }
+
+    .target-card {
+      background: linear-gradient(135deg, rgba(170,255,0,0.12), rgba(255,46,209,0.16));
+      border: 3px solid var(--neon-lime);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+      text-align: left;
+    }
+    .target-name {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--neon-gold);
+      margin: 4px 0 10px;
+    }
+    .target-box {
+      background: rgba(0,0,0,0.38);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 14px;
+      border-left: 4px solid var(--neon-cyan);
+    }
+    .target-box.anti { border-left-color: var(--danger); }
+
+    /* Казино Мандарин-Бет */
+    .wheel-result {
+      background: #09021b;
+      border: 3px solid var(--neon-pink);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--neon-gold);
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    /* Дед-бот */
+    .chat-log {
+      background: #09021b;
+      border: 2px solid #5c3dc4;
+      border-radius: 12px;
+      padding: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .msg {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      max-width: 88%;
+      word-break: break-word;
+    }
+    .msg.bot { background: #261057; border: 1px solid var(--neon-cyan); align-self: flex-start; }
+    .msg.user { background: #4a0e4e; border: 1px solid var(--neon-pink); align-self: flex-end; }
+    .chat-form { display: flex; gap: 8px; }
+
+    /* Таблица в админке */
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .admin-table th, .admin-table td {
+      border: 1px solid rgba(0,245,255,0.28);
+      padding: 8px 7px;
+      text-align: left;
+    }
+    .admin-table th { background: rgba(255,46,209,0.2); color: var(--neon-gold); }
+    .table-wrap { overflow-x: auto; }
+
+    /* Модалка */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 1, 18, 0.8);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #17083b;
+      border: 3px solid var(--neon-gold);
+      border-radius: 16px;
+      padding: 18px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 0 36px rgba(255,212,0,0.4);
+    }
+
+    /* Переключатель секций */
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .split-2 { grid-template-columns: 1fr; } }
+
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 14px;
+      z-index: 300;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0.2; }
+    }
+    .blink { animation: blink 1s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    .row-flex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .hidden { display: none !important; }
+    .popup-mini {
+      position: fixed;
+      left: 14px;
+      bottom: 14px;
+      z-index: 90;
+      max-width: 270px;
+      background: #23063a;
+      border: 3px solid var(--neon-pink);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 0 24px rgba(255,46,209,0.55);
+    }
+    .popup-close {
+      float: right;
+      background: transparent;
+      border: none;
+      color: var(--neon-gold);
+      font-size: 16px;
+      padding: 0 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snowCanvas"></canvas>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      🎄 ВНИМАНИЕ! ТОЛЬКО СЕГОДНЯ! ВЫПАДЕТ ТОТ, КОГО ТЫ ЗНАЕШЬ! ★ МАНДАРИН-БЕТ: ПОСТАВЬ НОСОК — ВЫИГРАЙ ДЫРКУ ОТ БУБЛИКА! ★ БЕЗ СМС И ПОЧТИ БЕЗ РЕГИСТРАЦИИ ★ САНТА НЕ ТЕЛЕПАТ — ПИШИ ВИШЛИСТ НОРМАЛЬНО! 🎁
+    </div>
+  </div>
+
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>🎅 ТАЙНЫЙ САНТА 2027 <span id="modeBadge" class="mode-badge mode-demo">ДЕМО-РЕЖИМ</span></h1>
+        <small id="subStatus">Загрузка новогодней магии...</small>
+      </div>
+      <div class="header-actions">
+        <button class="btn-sm" id="btnRefresh">🔄 Обновить</button>
+        <button class="btn-sm" id="btnSnow">❄️ Снег: ВКЛ</button>
+        <button class="btn-sm" id="btnSound">🔊 Звук: ВЫКЛ</button>
+        <button class="btn-sm btn-gold" id="btnConfig">⚙️ Таблица</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="active" data-tab="lobby">🏠 Лобби</button>
+      <button data-tab="auth">📝 Регистрация / Вход</button>
+      <button data-tab="cabinet">🎁 Мой кабинет</button>
+      <button data-tab="casino">🎰 Мандарин-Бет</button>
+      <button data-tab="admin">👑 Админка</button>
+    </nav>
+
+    <div class="grid">
+      <main>
+        <!-- ЛОББИ -->
+        <section class="panel active" id="panel-lobby">
+          <div class="card pink">
+            <h2>Добро пожаловать в новогодний скам-портал!</h2>
+            <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">
+              Регистрируйся, заполняй вишлист (да-да, «мне ничего не надо» не прокатит), жди отмашки организатора — а потом крути <b>слот-машину судьбы</b>, чтобы узнать, кому даришь подарок.
+            </p>
+            <div class="stats">
+              <div class="stat-box">
+                <div class="stat-num" id="statCount">0</div>
+                <div class="stat-label">Участников</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="statDraw" style="color:var(--neon-gold);">ЖДЁМ</div>
+                <div class="stat-label">Статус жеребьёвки</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="statBudget" style="font-size:18px;color:var(--neon-cyan);">—</div>
+                <div class="stat-label">Бюджет</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="statDate" style="font-size:16px;color:var(--neon-pink);">—</div>
+                <div class="stat-label">Дата вручения</div>
+              </div>
+            </div>
+
+            <div class="row-flex mt-8">
+              <button class="btn-primary" data-go="auth">🚀 Записаться в Санты!</button>
+              <button class="btn-lime" data-go="cabinet">🎁 Проверить цель</button>
+              <button class="btn-sm hidden" id="btnDemoSeed">🧪 Закинуть 6 тестовых друзей (демо)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Уже в банде (<span id="listCount">0</span>)</h2>
+            <div class="hint">Чужие вишлисты и пары надёжно спрятаны на сервере — тут только список имён.</div>
+            <div class="chips" id="participantsChips"></div>
+          </div>
+        </section>
+
+        <!-- РЕГИСТРАЦИЯ / ВХОД -->
+        <section class="panel" id="panel-auth">
+          <div class="split-2">
+            <div class="card pink">
+              <h2>📝 Новый участник</h2>
+              <div id="regClosedNotice" class="hint hidden" style="color:var(--danger);font-weight:800;margin-bottom:8px;">
+                ⛔ Жеребьёвка уже проведена! Новая регистрация закрыта.
+              </div>
+              <form id="registerForm">
+                <label for="regName">Имя / Никнейм *</label>
+                <input type="text" id="regName" placeholder="Например: Рома или Димон-Кастрюля" required maxlength="40" />
+
+                <label for="regWish">Твой вишлист * (обязательно!)</label>
+                <textarea id="regWish" placeholder="1–3 конкретные идеи со ссылками или описанием (минимум 10 символов)" required></textarea>
+                <div class="hint">Анти-ленивый фильтр следит: за «сюрприз» и «ничего не надо» прилетит отказ.</div>
+
+                <label for="regAnti">Анти-вишлист / Табу (по желанию)</label>
+                <textarea id="regAnti" placeholder="Аллергии, ненависть к кружкам с символом года, носкам и т.д."></textarea>
+
+                <label for="regPin">Секретный PIN-код (4–6 цифр) *</label>
+                <input type="password" id="regPin" inputmode="numeric" pattern="\d{4,6}" placeholder="Например: 1337" required maxlength="6" />
+                <div class="hint">Запомни PIN — по нему потом войдёшь смотреть, кто тебе выпал.</div>
+
+                <button type="submit" class="btn-primary mt-12" style="width:100%;" id="btnRegister">
+                  🎄 Ворваться в Тайного Санту!
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>🔑 Уже регистрировался?</h2>
+              <p class="hint">Войди по своему имени и PIN-коду, чтобы отредактировать вишлист или покрутить слот-машину.</p>
+              <form id="loginForm">
+                <label for="loginName">Имя / Никнейм</label>
+                <input type="text" id="loginName" placeholder="Точно как при регистрации" required />
+
+                <label for="loginPin">PIN-код</label>
+                <input type="password" id="loginPin" inputmode="numeric" placeholder="4–6 цифр" required maxlength="6" />
+
+                <button type="submit" class="btn-lime mt-12" style="width:100%;" id="btnLogin">
+                  🚪 Войти в кабинет
+                </button>
+              </form>
+              <div class="card gold mt-12" style="margin-bottom:0;">
+                <div style="font-size:13px;font-weight:800;color:var(--neon-gold);">Забыл PIN-код?</div>
+                <div class="hint">Не беда — напиши организатору, он сможет подсмотреть его в таблице (но никому не расскажет, честно!).</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ЛИЧНЫЙ КАБИНЕТ -->
+        <section class="panel" id="panel-cabinet">
+          <div id="cabNotLogged" class="card">
+            <h2>🔒 Сначала войди или зарегистрируйся</h2>
+            <p class="hint">Чтобы увидеть свой вишлист и узнать, кто тебе выпал, нужно авторизоваться.</p>
+            <button class="btn-primary mt-8" data-go="auth">Перейти ко входу / регистрации</button>
+          </div>
+
+          <div id="cabLogged" class="hidden">
+            <div class="card pink">
+              <div class="row-flex" style="justify-content:space-between;">
+                <h2 style="margin:0;">Привет, <span id="meName"></span>! 👋</h2>
+                <button class="btn-sm btn-danger" id="btnLogout">Выйти</button>
+              </div>
+              <div class="hint">Зарегистрирован: <span id="meDate"></span></div>
+
+              <h3>🎰 Слот-машина судьбы</h3>
+              <div id="drawWaitBox" class="slot-machine">
+                <div style="font-size:18px;font-weight:900;color:var(--neon-gold);">⏳ Жеребьёвка ещё не запущена</div>
+                <div class="hint mt-8">Ждём, пока все друзья допишут вишлисты и организатор нажмёт большую красную кнопку.</div>
+              </div>
+
+              <div id="drawReadyBox" class="slot-machine hidden">
+                <div style="font-size:15px;font-weight:800;color:var(--neon-cyan);">Твоя цель определена! Жми рычаг, чтобы рассекретить 👇</div>
+                <div class="reels">
+                  <div class="reel" id="reel1">🎁</div>
+                  <div class="reel" id="reel2">🎅</div>
+                  <div class="reel" id="reel3">🎄</div>
+                </div>
+                <div class="row-flex" style="justify-content:center;">
+                  <button class="btn-gold" id="btnSpin">🎰 КРУТИТЬ БАРАБАН!</button>
+                  <button class="btn-danger btn-sm" id="btnBribe">💸 Сменить цель за 500 ₽</button>
+                </div>
+
+                <div id="targetReveal" class="target-card hidden">
+                  <div style="font-size:12px;text-transform:uppercase;color:var(--neon-lime);font-weight:900;">🎯 ЛИЧНАЯ КАРТОЧКА ЦЕЛИ</div>
+                  <div class="target-name" id="targetName"></div>
+                  <div style="font-size:12px;color:var(--neon-cyan);font-weight:800;">Что хочет получить (вишлист):</div>
+                  <div class="target-box" id="targetWish"></div>
+                  <div style="font-size:12px;color:#ff8fa3;font-weight:800;margin-top:8px;">Что НЕ дарить (табу):</div>
+                  <div class="target-box anti" id="targetAnti"></div>
+                  <div class="row-flex mt-12">
+                    <button class="btn-lime btn-sm" id="btnCopyTarget">📋 Скопировать всё и пойти на маркетплейс</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>✏️ Мой вишлист</h2>
+              <form id="editWishForm">
+                <label for="editWish">Пожелания *</label>
+                <textarea id="editWish" required></textarea>
+                <label for="editAnti">Анти-вишлист / Табу</label>
+                <textarea id="editAnti"></textarea>
+                <button type="submit" class="btn-primary mt-12" id="btnSaveWish">💾 Сохранить изменения</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- КАЗИНО МАНДАРИН-БЕТ -->
+        <section class="panel" id="panel-casino">
+          <div class="card gold">
+            <h2>🎰 Эльфийское казино «Мандарин-Бет»</h2>
+            <p class="hint">Баланс: <b id="mandarins" style="color:var(--neon-gold);">5</b> виртуальных мандаринок. На результат Санты не влияет, зато душа поёт!</p>
+            <div class="wheel-result" id="casinoResult">Нажми «Крутить рулетку», испытай новогоднюю карму!</div>
+            <div class="row-flex">
+              <button class="btn-primary" id="btnCasinoSpin">🍊 Поставить 1 мандаринку</button>
+              <button class="btn-sm" id="btnCasinoLoan">🙏 Взять микрозайм у Снеговика (+5)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>🤖 Дед-бот 2007</h2>
+            <div class="hint">Задай вопрос виртуальному Деду Морозу (ответы на чистой магии и абсурде).</div>
+            <div class="chat-log mt-8" id="chatLog">
+              <div class="msg bot"><b>Дед-бот:</b> Хо-хо-хо! Я нейросеть на перфокартах из 2007-го. Спрашивай про подарок, бюджет или кто тебя проклял!</div>
+            </div>
+            <form class="chat-form" id="chatForm">
+              <input type="text" id="chatInput" placeholder="Напиши вопрос Деду..." maxlength="160" />
+              <button type="submit" class="btn-lime">Отправить</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- АДМИНКА -->
+        <section class="panel" id="panel-admin">
+          <div class="card" id="adminLockCard">
+            <h2>👑 Панель организатора</h2>
+            <p class="hint">В демо-режиме код по умолчанию: <b>SANTA2027</b>. В таблице его можно поменять на листе «Настройки» → строка <code>admin_code</code>.</p>
+            <form id="adminLoginForm">
+              <label for="adminCodeInput">Секретный код организатора</label>
+              <input type="password" id="adminCodeInput" placeholder="Введи код (по умолчанию SANTA2027)" required />
+              <button type="submit" class="btn-gold mt-12" id="btnAdminLogin">🔓 Открыть пульт управления</button>
+            </form>
+          </div>
+
+          <div class="hidden" id="adminPanelCard">
+            <div class="card gold">
+              <div class="row-flex" style="justify-content:space-between;">
+                <h2 style="margin:0;">👑 Пульт организатора</h2>
+                <button class="btn-sm btn-danger" id="btnAdminLogout">Закрыть</button>
+              </div>
+              <div class="row-flex mt-12">
+                <button class="btn-lime" id="btnRunDraw">🎲 ЗАПУСТИТЬ ЖЕРЕБЬЁВКУ!</button>
+                <button class="btn-danger" id="btnResetDraw">♻️ Сбросить жеребьёвку</button>
+              </div>
+              <div class="hint mt-8">Пары перемешиваются в один случайный цикл: никто не выпадет сам себе и не застрянет в паре A↔B (при 3+ участниках). Сами пары тут не показываются, чтобы ты тоже мог играть без спойлеров!</div>
+            </div>
+
+            <div class="card">
+              <h3>⚙️ Параметры праздника</h3>
+              <form id="adminSettingsForm" class="split-2">
+                <div>
+                  <label for="setBudget">Бюджет подарка</label>
+                  <input type="text" id="setBudget" placeholder="До 1500 ₽" maxlength="60" />
+                </div>
+                <div>
+                  <label for="setDate">Дата вручения</label>
+                  <input type="text" id="setDate" placeholder="31 декабря 2026" maxlength="60" />
+                </div>
+                <div style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn-primary">💾 Обновить бюджет и дату</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>👥 Участники (<span id="adminCount">0</span>)</h3>
+              <div class="table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Имя</th>
+                      <th>Вишлист</th>
+                      <th>Табу</th>
+                      <th>Цель</th>
+                      <th>Дата</th>
+                      <th>Действие</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminUsersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- БОКОВАЯ КОЛОНКА С «РЕКЛАМОЙ» -->
+      <aside>
+        <div class="ad-banner">
+          <div class="ad-tag blink">РЕКЛАМА 18+ МАНДАРИНОВ</div>
+          <div class="ad-title">ДЕД МОРОЗ ИЗ ТВОЕГО ГОРОДА ЖДЁТ!</div>
+          <div class="ad-text">Он уже проверил, кто вёл себя плохо, и готов подкрутить рандом за 100₽*</div>
+          <button class="btn-primary btn-sm" id="adBtn1">ПОДКРУТИТЬ СЕЙЧАС</button>
+          <div style="font-size:10px;color:#b89cff;margin-top:4px;">*шутка, рандом честный</div>
+        </div>
+
+        <div class="ad-banner" style="border-color:var(--neon-lime);">
+          <div class="ad-tag" style="background:var(--neon-lime);">МАНДАРИН-БЕТ</div>
+          <div class="ad-title" style="color:var(--neon-cyan);">СТАВЬ ОЛИВЬЕ — ВЫИГРАЙ НОСОК!</div>
+          <div class="ad-text">100% реальная виртуальная рулетка без вывода средств и смысла.</div>
+          <button class="btn-lime btn-sm" data-go="casino">КРУТИТЬ!</button>
+        </div>
+
+        <div class="ad-banner" style="border-color:var(--neon-pink);">
+          <div class="ad-tag" style="background:var(--neon-pink);color:#fff;">ПРЕМИУМ-ПОДПИСКА</div>
+          <div class="ad-title">УБРАТЬ ВСЮ РЕКЛАМУ</div>
+          <div class="ad-text">Нажми на кнопку ниже, если сумеешь её поймать:</div>
+          <div class="runaway-box">
+            <button class="btn-sm btn-danger" id="runawayBtn">❌ Убрать рекламу</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Мини-попап -->
+  <div class="popup-mini" id="miniPopup">
+    <button class="popup-close" id="closeMiniPopup" title="Закрыть">✖</button>
+    <div style="font-weight:900;color:var(--neon-gold);font-size:13px;">🔥 ШОК! Узнай, кто дарит тебе носки!</div>
+    <div style="font-size:12px;color:#ebdfff;margin:4px 0 8px;">Учёные из Уфы и Питера доказали: хороший вишлист повышает шанс получить годный подарок на 347%.</div>
+    <button class="btn-sm btn-gold" data-go="auth">Заполнить вишлист</button>
+  </div>
+
+  <!-- Модалка подключения таблицы -->
+  <div class="modal-backdrop" id="configModal">
+    <div class="modal">
+      <div class="row-flex" style="justify-content:space-between;">
+        <h2 style="margin:0;color:var(--neon-gold);">⚙️ Подключение Google Таблицы</h2>
+        <button class="btn-sm" id="btnCloseConfig">✖</button>
+      </div>
+      <p class="hint mt-8">
+        Чтобы у всех друзей был общий счётчик и живая синхронизация, вставь сюда ссылку веб-приложения Google Apps Script (заканчивается на <code>/exec</code>).
+        <br /><br />
+        <b>Важно для GitHub Pages:</b> чтобы ссылка работала <u>сразу у всех друзей</u> без настройки, вставь её прямо в код файла <code>index.html</code> в строку <code>const API_URL = '...';</code> перед загрузкой на GitHub!
+      </p>
+      <label for="apiUrlInput">URL веб-приложения Apps Script (/exec)</label>
+      <input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div class="row-flex mt-12">
+        <button class="btn-lime" id="btnSaveApiUrl">💾 Сохранить и проверить</button>
+        <button class="btn-sm btn-danger" id="btnClearApiUrl">Включить демо-режим</button>
+      </div>
+      <div class="hint mt-8" id="apiTestStatus"></div>
+    </div>
+  </div>
+
+  <!-- Модалка подтверждения / фейк-оплаты -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal">
+      <h2 id="infoModalTitle" style="margin:0 0 8px;color:var(--neon-gold);"></h2>
+      <p id="infoModalText" style="margin:0 0 14px;font-size:14px;line-height:1.45;"></p>
+      <div class="row-flex" id="infoModalActions"></div>
+    </div>
+  </div>
+
+  <div class="toast-area" id="toastArea"></div>
+
+  <script>
+    // =========================================================================
+    //  ВСТАВЬ СЮДА ССЫЛКУ НА СВОЙ GOOGLE APPS SCRIPT (заканчивается на /exec)
+    //  Если оставить пустым "", сайт работает в локальном ДЕМО-РЕЖИМЕ.
+    // =========================================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbwDGoPsyYYjyd3Sw37l1pCi_L9vitwxbQWXS8bW7B9RTBgdQ4aDttoWGYq4a9japUhNLw/exec";
+
+    const LS_API_KEY = "santa2027_api_url_override";
+    const LS_SESSION_KEY = "santa2027_session";
+    const LS_DEMO_KEY = "santa2027_demo_db";
+
+    function getActiveApiUrl() {
+      const override = (localStorage.getItem(LS_API_KEY) || "").trim();
+      return (API_URL || override).trim();
+    }
+
+    let appState = {
+      count: 0,
+      drawDone: false,
+      budget: "До 1500 ₽",
+      eventDate: "31 декабря 2026",
+      drawAt: "",
+      participants: []
+    };
+    let currentSession = null; // { id, name, pin, me, target }
+    let adminCodeMem = "";
+    let mandarins = 5;
+    let isSpinning = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str === null || str === undefined ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toast(msg, type = "info") {
+      const el = document.createElement("div");
+      el.className = "toast" + (type === "err" ? " err" : type === "ok" ? " ok" : "");
+      el.textContent = msg;
+      $("toastArea").appendChild(el);
+      setTimeout(() => { el.remove(); }, 4200);
+    }
+
+    function showInfoModal(title, text, buttons) {
+      $("infoModalTitle").textContent = title;
+      $("infoModalText").textContent = text;
+      const box = $("infoModalActions");
+      box.innerHTML = "";
+      (buttons || [{ label: "Понял, принято!", cls: "btn-gold" }]).forEach((b) => {
+        const btn = document.createElement("button");
+        btn.className = b.cls || "btn-sm";
+        btn.textContent = b.label;
+        btn.onclick = () => {
+          $("infoModal").classList.remove("open");
+          if (b.onClick) b.onClick();
+        };
+        box.appendChild(btn);
+      });
+      $("infoModal").classList.add("open");
+    }
+
+    // ==================== ДЕМО-БАЗА (ЕСЛИ API_URL ПУСТОЙ) ====================
+    function loadDemoDb() {
+      try {
+        const raw = localStorage.getItem(LS_DEMO_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        settings: { drawDone: false, adminCode: "SANTA2027", budget: "До 1500 ₽", eventDate: "31 декабря 2026", drawAt: "" },
+        users: []
+      };
+    }
+    function saveDemoDb(db) {
+      localStorage.setItem(LS_DEMO_KEY, JSON.stringify(db));
+    }
+    function validateWishlistLocal(text) {
+      const clean = String(text || "").trim();
+      if (clean.length < 10) return "Вишлист слишком короткий (минимум 10 символов). Напиши хотя бы 1–2 конкретные идеи!";
+      const low = clean.toLowerCase();
+      const banned = ["ничего не надо", "мне ничего не надо", "ничего", "на твой вкус", "на ваш вкус", "сюрприз", "хз", "не знаю", "любой", "любое", "что угодно"];
+      for (const word of banned) {
+        if (low === word || (clean.length < 22 && low.includes(word))) {
+          return "А ну-ка подумай ещё, Санта не телепат! Напиши конкретные пожелания.";
+        }
+      }
+      return "";
+    }
+    function demoPublicState(db) {
+      return {
+        ok: true,
+        count: db.users.length,
+        drawDone: db.settings.drawDone,
+        budget: db.settings.budget,
+        eventDate: db.settings.eventDate,
+        drawAt: db.settings.drawAt,
+        participants: db.users.map(u => ({ id: u.id, name: u.name, registeredAt: u.registeredAt }))
+      };
+    }
+    function demoAdminUsers(db) {
+      return db.users.map(u => ({
+        id: u.id, name: u.name, wishlistLen: u.wishlist.length,
+        hasAnti: u.antiWishlist.length > 0, hasTarget: Boolean(u.targetId), registeredAt: u.registeredAt
+      }));
+    }
+    function demoSelf(u) {
+      return { id: u.id, name: u.name, wishlist: u.wishlist, antiWishlist: u.antiWishlist, registeredAt: u.registeredAt };
+    }
+    function demoTarget(u, db) {
+      if (!db.settings.drawDone || !u.targetId) return null;
+      const t = db.users.find(x => x.id === u.targetId);
+      return t ? { id: t.id, name: t.name, wishlist: t.wishlist, antiWishlist: t.antiWishlist } : null;
+    }
+    function handleDemoApi(method, payload) {
+      const db = loadDemoDb();
+      const now = new Date().toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      if (method === "GET") return demoPublicState(db);
+      const act = payload.action;
+      if (act === "register") {
+        if (db.settings.drawDone) return { ok: false, error: "Жеребьёвка уже проведена — регистрация закрыта." };
+        const name = String(payload.name || "").trim().replace(/\s+/g, " ");
+        const wishlist = String(payload.wishlist || "").trim();
+        const antiWishlist = String(payload.antiWishlist || "").trim();
+        const pin = String(payload.pin || "").trim();
+        if (name.length < 2) return { ok: false, error: "Имя слишком короткое." };
+        if (!/^\d{4,6}$/.test(pin)) return { ok: false, error: "PIN-код должен быть из 4–6 цифр." };
+        const we = validateWishlistLocal(wishlist);
+        if (we) return { ok: false, error: we };
+        if (db.users.some(u => u.name.toLowerCase() === name.toLowerCase())) {
+          return { ok: false, error: "Такое имя уже занято! Перейди во вкладку «Вход»." };
+        }
+        const user = { id: "u_" + Date.now().toString(36) + Math.floor(Math.random() * 999), name, wishlist, antiWishlist, pin, targetId: "", registeredAt: now };
+        db.users.push(user);
+        saveDemoDb(db);
+        return { ok: true, me: demoSelf(user), target: null, state: demoPublicState(db) };
+      }
+      if (act === "login") {
+        const name = String(payload.name || "").trim().toLowerCase().replace(/\s+/g, " ");
+        const pin = String(payload.pin || "").trim();
+        const user = db.users.find(u => u.name.toLowerCase() === name);
+        if (!user || user.pin !== pin) return { ok: false, error: "Неверное имя или PIN-код." };
+        return { ok: true, me: demoSelf(user), target: demoTarget(user, db), state: demoPublicState(db) };
+      }
+      if (act === "updateWishlist") {
+        const user = db.users.find(u => u.id === payload.id && u.pin === String(payload.pin || "").trim());
+        if (!user) return { ok: false, error: "Сессия устарела. Войди заново." };
+        const we = validateWishlistLocal(payload.wishlist);
+        if (we) return { ok: false, error: we };
+        user.wishlist = String(payload.wishlist || "").trim();
+        user.antiWishlist = String(payload.antiWishlist || "").trim();
+        saveDemoDb(db);
+        return { ok: true, me: demoSelf(user), target: demoTarget(user, db), state: demoPublicState(db) };
+      }
+      if (act === "adminCheck") {
+        if (payload.adminCode !== db.settings.adminCode) return { ok: false, error: "Неверный код организатора (в демо: SANTA2027)." };
+        return { ok: true, state: demoPublicState(db), adminUsers: demoAdminUsers(db) };
+      }
+      if (act === "adminUpdateSettings") {
+        if (payload.adminCode !== db.settings.adminCode) return { ok: false, error: "Неверный код организатора." };
+        if (payload.budget) db.settings.budget = String(payload.budget).trim();
+        if (payload.eventDate) db.settings.eventDate = String(payload.eventDate).trim();
+        saveDemoDb(db);
+        return { ok: true, state: demoPublicState(db) };
+      }
+      if (act === "adminDeleteParticipant") {
+        if (payload.adminCode !== db.settings.adminCode) return { ok: false, error: "Неверный код организатора." };
+        if (db.settings.drawDone) return { ok: false, error: "Сначала сбрось жеребьёвку." };
+        db.users = db.users.filter(u => u.id !== payload.participantId);
+        saveDemoDb(db);
+        return { ok: true, state: demoPublicState(db), adminUsers: demoAdminUsers(db) };
+      }
+      if (act === "adminDraw") {
+        if (payload.adminCode !== db.settings.adminCode) return { ok: false, error: "Неверный код организатора." };
+        if (db.users.length < 2) return { ok: false, error: "Нужно минимум 2 участника!" };
+        const sh = db.users.slice();
+        for (let i = sh.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [sh[i], sh[j]] = [sh[j], sh[i]];
+        }
+        sh.forEach((u, i) => { u.targetId = sh[(i + 1) % sh.length].id; });
+        db.settings.drawDone = true;
+        db.settings.drawAt = now;
+        saveDemoDb(db);
+        return { ok: true, state: demoPublicState(db), adminUsers: demoAdminUsers(db) };
+      }
+      if (act === "adminResetDraw") {
+        if (payload.adminCode !== db.settings.adminCode) return { ok: false, error: "Неверный код организатора." };
+        db.users.forEach(u => { u.targetId = ""; });
+        db.settings.drawDone = false;
+        db.settings.drawAt = "";
+        saveDemoDb(db);
+        return { ok: true, state: demoPublicState(db), adminUsers: demoAdminUsers(db) };
+      }
+      return { ok: false, error: "Неизвестное действие." };
+    }
+
+    // ==================== СЕТЕВОЙ ВЫЗОВ APPS SCRIPT ====================
+    async function apiCall(method, payload = null, customUrl = null) {
+      const url = (customUrl !== null ? customUrl : getActiveApiUrl()).trim();
+      if (!url) return handleDemoApi(method, payload || {});
+      try {
+        let res;
+        if (method === "GET") {
+          const sep = url.includes("?") ? "&" : "?";
+          res = await fetch(url + sep + "action=state&_=" + Date.now(), { method: "GET", redirect: "follow" });
+        } else {
+          res = await fetch(url, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload || {})
+          });
+        }
+        const text = await res.text();
+        if (text.trim().startsWith("<")) {
+          return {
+            ok: false,
+            error: "Google вернул HTML вместо JSON. Проверь, что в Apps Script выбрано «Кто имеет доступ: Все» и ссылка заканчивается на /exec."
+          };
+        }
+        return JSON.parse(text);
+      } catch (err) {
+        return { ok: false, error: "Не удалось связаться с таблицей: " + err.message };
+      }
+    }
+
+    // ==================== РЕНДЕРИНГ ====================
+    function renderHeaderMode() {
+      const url = getActiveApiUrl();
+      const badge = $("modeBadge");
+      if (url) {
+        badge.className = "mode-badge mode-live";
+        badge.textContent = "ЖИВАЯ ТАБЛИЦА";
+        $("btnDemoSeed").classList.add("hidden");
+      } else {
+        badge.className = "mode-badge mode-demo";
+        badge.textContent = "ДЕМО-РЕЖИМ";
+        $("btnDemoSeed").classList.remove("hidden");
+      }
+    }
+
+    function renderState() {
+      $("statCount").textContent = appState.count;
+      $("listCount").textContent = appState.count;
+      $("statBudget").textContent = appState.budget || "—";
+      $("statDate").textContent = appState.eventDate || "—";
+      if (appState.drawDone) {
+        $("statDraw").textContent = "ГОТОВО";
+        $("statDraw").style.color = "var(--neon-lime)";
+        $("regClosedNotice").classList.remove("hidden");
+      } else {
+        $("statDraw").textContent = "ЖДЁМ";
+        $("statDraw").style.color = "var(--neon-gold)";
+        $("regClosedNotice").classList.add("hidden");
+      }
+      const chips = $("participantsChips");
+      chips.innerHTML = "";
+      if (!appState.participants.length) {
+        const empty = document.createElement("div");
+        empty.className = "hint";
+        empty.textContent = "Пока никого нет. Будь первым смельчаком!";
+        chips.appendChild(empty);
+      } else {
+        appState.participants.forEach((p, idx) => {
+          const el = document.createElement("div");
+          el.className = "chip";
+          el.textContent = (idx + 1) + ". " + p.name;
+          chips.appendChild(el);
+        });
+      }
+      $("subStatus").textContent = (getActiveApiUrl() ? "Синхронизация с Google Таблицей • " : "Локальное демо (подключи таблицу в ⚙️) • ")
+        + "обновлено " + new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      renderCabinet();
+    }
+
+    function renderCabinet() {
+      if (!currentSession || !currentSession.me) {
+        $("cabNotLogged").classList.remove("hidden");
+        $("cabLogged").classList.add("hidden");
+        return;
+      }
+      $("cabNotLogged").classList.add("hidden");
+      $("cabLogged").classList.remove("hidden");
+      $("meName").textContent = currentSession.me.name;
+      $("meDate").textContent = currentSession.me.registeredAt || "—";
+      $("editWish").value = currentSession.me.wishlist || "";
+      $("editAnti").value = currentSession.me.antiWishlist || "";
+
+      if (appState.drawDone && currentSession.target) {
+        $("drawWaitBox").classList.add("hidden");
+        $("drawReadyBox").classList.remove("hidden");
+      } else {
+        $("drawWaitBox").classList.remove("hidden");
+        $("drawReadyBox").classList.add("hidden");
+        $("targetReveal").classList.add("hidden");
+      }
+    }
+
+    function renderAdminTable(users) {
+      $("adminCount").textContent = users.length;
+      $("setBudget").value = appState.budget || "";
+      $("setDate").value = appState.eventDate || "";
+      const tbody = $("adminUsersBody");
+      tbody.innerHTML = "";
+      users.forEach(u => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><b>${esc(u.name)}</b></td>
+          <td>${u.wishlistLen} симв.</td>
+          <td>${u.hasAnti ? "Есть" : "—"}</td>
+          <td>${u.hasTarget ? "✅ Да" : "⏳ Нет"}</td>
+          <td>${esc(u.registeredAt || "—")}</td>
+          <td></td>
+        `;
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-sm btn-danger";
+        delBtn.textContent = "Удалить";
+        delBtn.onclick = () => {
+          showInfoModal(
+            "Удалить участника?",
+            `Точно убрать «${u.name}» из списка?`,
+            [
+              {
+                label: "Да, удалить",
+                cls: "btn-danger",
+                onClick: async () => {
+                  const res = await apiCall("POST", { action: "adminDeleteParticipant", adminCode: adminCodeMem, participantId: u.id });
+                  if (!res.ok) return toast(res.error, "err");
+                  appState = res.state;
+                  renderState();
+                  renderAdminTable(res.adminUsers);
+                  toast("Участник удалён.", "ok");
+                }
+              },
+              { label: "Отмена", cls: "btn-sm" }
+            ]
+          );
+        };
+        tr.lastElementChild.appendChild(delBtn);
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function refreshState(silent = false) {
+      renderHeaderMode();
+      const res = await apiCall("GET");
+      if (!res.ok) {
+        if (!silent) toast(res.error, "err");
+        $("subStatus").textContent = "Ошибка синхронизации с таблицей";
+        return;
+      }
+      appState = {
+        count: res.count || 0,
+        drawDone: Boolean(res.drawDone),
+        budget: res.budget || "До 1500 ₽",
+        eventDate: res.eventDate || "31 декабря 2026",
+        drawAt: res.drawAt || "",
+        participants: res.participants || []
+      };
+      // Если пользователь вошёл, обновим и его цель/статус
+      if (currentSession && currentSession.pin && currentSession.me) {
+        const loginRes = await apiCall("POST", { action: "login", name: currentSession.me.name, pin: currentSession.pin });
+        if (loginRes.ok) {
+          currentSession.me = loginRes.me;
+          currentSession.target = loginRes.target;
+          saveSession();
+        }
+      }
+      renderState();
+      if (!silent) toast("Данные обновлены!", "ok");
+    }
+
+    function saveSession() {
+      if (currentSession) localStorage.setItem(LS_SESSION_KEY, JSON.stringify(currentSession));
+      else localStorage.removeItem(LS_SESSION_KEY);
+    }
+
+    // ==================== НАВИГАЦИЯ ====================
+    function goTab(name) {
+      document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll("nav.tabs button").forEach(btn => {
+      btn.addEventListener("click", () => goTab(btn.dataset.tab));
+    });
+    document.querySelectorAll("[data-go]").forEach(btn => {
+      btn.addEventListener("click", () => goTab(btn.dataset.go));
+    });
+
+    // ==================== ОБРАБОТЧИКИ ФОРМ ====================
+    $("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("regName").value.trim();
+      const wishlist = $("regWish").value.trim();
+      const antiWishlist = $("regAnti").value.trim();
+      const pin = $("regPin").value.trim();
+
+      const localErr = validateWishlistLocal(wishlist);
+      if (localErr) return toast(localErr, "err");
+
+      $("btnRegister").disabled = true;
+      const res = await apiCall("POST", { action: "register", name, wishlist, antiWishlist, pin });
+      $("btnRegister").disabled = false;
+      if (!res.ok) return toast(res.error, "err");
+
+      appState = res.state;
+      currentSession = { pin, me: res.me, target: res.target };
+      saveSession();
+      $("registerForm").reset();
+      renderState();
+      goTab("cabinet");
+      launchConfetti(45);
+      playBeep(660, 0.14);
+      toast("Ты в деле! Вишлист записан в базу 🎄", "ok");
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("loginName").value.trim();
+      const pin = $("loginPin").value.trim();
+      $("btnLogin").disabled = true;
+      const res = await apiCall("POST", { action: "login", name, pin });
+      $("btnLogin").disabled = false;
+      if (!res.ok) return toast(res.error, "err");
+
+      appState = res.state;
+      currentSession = { pin, me: res.me, target: res.target };
+      saveSession();
+      renderState();
+      goTab("cabinet");
+      toast("С возвращением, " + res.me.name + "!", "ok");
+    });
+
+    $("btnLogout").addEventListener("click", () => {
+      currentSession = null;
+      saveSession();
+      $("targetReveal").classList.add("hidden");
+      renderCabinet();
+      toast("Ты вышел из кабинета.");
+    });
+
+    $("editWishForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentSession) return;
+      const wishlist = $("editWish").value.trim();
+      const antiWishlist = $("editAnti").value.trim();
+      const localErr = validateWishlistLocal(wishlist);
+      if (localErr) return toast(localErr, "err");
+
+      $("btnSaveWish").disabled = true;
+      const res = await apiCall("POST", {
+        action: "updateWishlist",
+        id: currentSession.me.id,
+        pin: currentSession.pin,
+        wishlist,
+        antiWishlist
+      });
+      $("btnSaveWish").disabled = false;
+      if (!res.ok) return toast(res.error, "err");
+
+      currentSession.me = res.me;
+      currentSession.target = res.target;
+      appState = res.state;
+      saveSession();
+      renderState();
+      toast("Вишлист обновлён! Твой Санта всё увидит.", "ok");
+    });
+
+    // ==================== СЛОТ-МАШИНА ====================
+    $("btnSpin").addEventListener("click", () => {
+      if (isSpinning || !currentSession || !currentSession.target) return;
+      isSpinning = true;
+      $("btnSpin").disabled = true;
+      $("targetReveal").classList.add("hidden");
+      const r1 = $("reel1"), r2 = $("reel2"), r3 = $("reel3");
+      [r1, r2, r3].forEach(r => r.classList.add("spinning"));
+
+      const pool = appState.participants.length ? appState.participants.map(p => p.name) : ["Олень", "Снеговик", "Гринч", "Эльф"];
+      const targetName = currentSession.target.name;
+      let ticks = 0;
+      const timer = setInterval(() => {
+        ticks++;
+        if (ticks < 16) r1.textContent = pool[Math.floor(Math.random() * pool.length)];
+        else { r1.classList.remove("spinning"); r1.textContent = targetName; }
+
+        if (ticks < 24) r2.textContent = pool[Math.floor(Math.random() * pool.length)];
+        else { r2.classList.remove("spinning"); r2.textContent = targetName; }
+
+        if (ticks < 32) r3.textContent = pool[Math.floor(Math.random() * pool.length)];
+        else {
+          r3.classList.remove("spinning");
+          r3.textContent = targetName;
+          clearInterval(timer);
+          isSpinning = false;
+          $("btnSpin").disabled = false;
+          showTargetCard();
+          launchConfetti(80);
+          playWinFanfare();
+        }
+        if (ticks % 2 === 0) playBeep(320 + ticks * 12, 0.04);
+      }, 75);
+    });
+
+    function showTargetCard() {
+      const t = currentSession.target;
+      $("targetName").textContent = t.name;
+      $("targetWish").textContent = t.wishlist || "Пусто (подозрительно!)";
+      $("targetAnti").textContent = t.antiWishlist || "Ничего не указано — значит, всё разрешено!";
+      $("targetReveal").classList.remove("hidden");
+    }
+
+    $("btnCopyTarget").addEventListener("click", async () => {
+      if (!currentSession || !currentSession.target) return;
+      const t = currentSession.target;
+      const text = `Моя цель в Тайном Санте 2027: ${t.name}\nБюджет: ${appState.budget}\nВишлист:\n${t.wishlist}\nАнти-вишлист:\n${t.antiWishlist || "нет"}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        toast("Скопировано! Беги на маркетплейс 🛒", "ok");
+      } catch (e) {
+        toast("Не удалось скопировать автоматически — выдели текст вручную.", "err");
+      }
+    });
+
+    $("btnBribe").addEventListener("click", () => {
+      showInfoModal(
+        "💳 Оплата 500 ₽ не прошла",
+        "Банк Деда Мороза отклонил транзакцию с кодом «НЕ ХИТРИ». Дари тому, кто выпал — карма сама всё решила!",
+        [{ label: "Ладно, я сдамся карме", cls: "btn-gold" }]
+      );
+    });
+
+    // ==================== АДМИНКА ====================
+    $("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = $("adminCodeInput").value.trim();
+      const res = await apiCall("POST", { action: "adminCheck", adminCode: code });
+      if (!res.ok) return toast(res.error, "err");
+      adminCodeMem = code;
+      appState = res.state;
+      renderState();
+      $("adminLockCard").classList.add("hidden");
+      $("adminPanelCard").classList.remove("hidden");
+      renderAdminTable(res.adminUsers);
+      toast("Пульт организатора открыт!", "ok");
+    });
+
+    $("btnAdminLogout").addEventListener("click", () => {
+      adminCodeMem = "";
+      $("adminLockCard").classList.remove("hidden");
+      $("adminPanelCard").classList.add("hidden");
+      $("adminCodeInput").value = "";
+    });
+
+    $("btnRunDraw").addEventListener("click", () => {
+      showInfoModal(
+        "🎲 Запустить жеребьёвку?",
+        `Сейчас участников: ${appState.count}. После запуска новая регистрация закроется, а каждый получит свою цель!`,
+        [
+          {
+            label: "Погнали, крутим судьбу!",
+            cls: "btn-lime",
+            onClick: async () => {
+              const res = await apiCall("POST", { action: "adminDraw", adminCode: adminCodeMem });
+              if (!res.ok) return toast(res.error, "err");
+              appState = res.state;
+              renderAdminTable(res.adminUsers);
+              await refreshState(true);
+              launchConfetti(90);
+              playWinFanfare();
+              toast("ЖЕРЕБЬЁВКА ПРОВЕДЕНА! Можно писать друзьям!", "ok");
+            }
+          },
+          { label: "Подождать ещё", cls: "btn-sm" }
+        ]
+      );
+    });
+
+    $("btnResetDraw").addEventListener("click", () => {
+      showInfoModal(
+        "♻️ Точно сбросить жеребьёвку?",
+        "Все текущие пары сотрутся, и регистрация снова откроется.",
+        [
+          {
+            label: "Да, сбросить пары",
+            cls: "btn-danger",
+            onClick: async () => {
+              const res = await apiCall("POST", { action: "adminResetDraw", adminCode: adminCodeMem });
+              if (!res.ok) return toast(res.error, "err");
+              appState = res.state;
+              if (currentSession) currentSession.target = null;
+              saveSession();
+              renderAdminTable(res.adminUsers);
+              renderState();
+              toast("Пары сброшены. Можно добирать народ!", "ok");
+            }
+          },
+          { label: "Отмена", cls: "btn-sm" }
+        ]
+      );
+    });
+
+    $("adminSettingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const budget = $("setBudget").value.trim();
+      const eventDate = $("setDate").value.trim();
+      const res = await apiCall("POST", { action: "adminUpdateSettings", adminCode: adminCodeMem, budget, eventDate });
+      if (!res.ok) return toast(res.error, "err");
+      appState = res.state;
+      renderState();
+      toast("Бюджет и дата обновлены!", "ok");
+    });
+
+    // ==================== ДЕМО-ДРУЗЬЯ ====================
+    $("btnDemoSeed").addEventListener("click", () => {
+      const db = loadDemoDb();
+      const sample = [
+        ["Антон", "Крутая термокружка или настолка для компании", "Без кружек со змеями/лошадями"],
+        ["Катя", "Ароматическая свеча с корицей, носки с котами или книга", "Аллергия на орехи"],
+        ["Дима", "Хороший молотый кофе или пауэрбанк на 10000 мАч", "Только без блёсток"],
+        ["Настя", "Сертификат в книжный или плед помягче", "Не дарить духи"],
+        ["Макс", "Подставка под телефон или набор острых соусов", "Сладкое не ем"],
+        ["Оля", "Чай матча, блокнот в точку или гирлянда-штора", "Нет мягким игрушкам"]
+      ];
+      let added = 0;
+      sample.forEach(([n, w, a], i) => {
+        if (!db.users.some(u => u.name.toLowerCase() === n.toLowerCase())) {
+          db.users.push({
+            id: "demo_" + i + "_" + Date.now(),
+            name: n, wishlist: w, antiWishlist: a, pin: "1111", targetId: "",
+            registeredAt: "демо"
+          });
+          added++;
+        }
+      });
+      saveDemoDb(db);
+      refreshState(true);
+      toast(added ? `Закинули ${added} тестовых друзей (PIN у всех: 1111)` : "Тестовая банда уже в сборе!", "ok");
+    });
+
+    // ==================== КАЗИНО, РЕКЛАМА И ДЕД-БОТ ====================
+    const casinoOutcomes = [
+      "🧦 Вы проиграли носок! Остался один непарный.",
+      "🍊 Вы поставили мандаринку и получили… кожуру от неё!",
+      "💀 ДЖЕКПОТ! Поздравляем: вы выиграли +0 рублей!",
+      "🤡 Снеговик сбежал с вашей ставкой в соседний чат.",
+      "✨ Секретный приз: официальное разрешение съесть одну конфету из кулька!",
+      "🎄 Выпало «ПЕРЕДАЙ ПРИВЕТ БУХГАЛТЕРУ». Попробуйте ещё раз.",
+      "🧻 Ваш выигрыш: рулон праздничной бумаги (виртуальный)."
+    ];
+    $("btnCasinoSpin").addEventListener("click", () => {
+      if (mandarins <= 0) {
+        $("casinoResult").textContent = "Мандаринки кончились! Бери микрозайм у Снеговика!";
+        return toast("Ноль мандаринок — экономика в шоке!", "err");
+      }
+      mandarins--;
+      $("mandarins").textContent = mandarins;
+      playBeep(440, 0.08);
+      const out = casinoOutcomes[Math.floor(Math.random() * casinoOutcomes.length)];
+      $("casinoResult").textContent = out;
+    });
+    $("btnCasinoLoan").addEventListener("click", () => {
+      mandarins += 5;
+      $("mandarins").textContent = mandarins;
+      toast("Снеговик одобрил займ под 999% годовых! (+5 мандаринок)", "ok");
+    });
+
+    // Убегающая кнопка «Убрать рекламу»
+    const runawayBtn = $("runawayBtn");
+    let runCount = 0;
+    function dodge() {
+      runCount++;
+      const box = runawayBtn.parentElement;
+      const maxX = Math.max(0, box.clientWidth - runawayBtn.offsetWidth);
+      const x = Math.floor(Math.random() * (maxX + 1));
+      runawayBtn.style.transform = "none";
+      runawayBtn.style.left = x + "px";
+      runawayBtn.style.top = (Math.random() > 0.5 ? 2 : 12) + "px";
+      if (runCount === 5) toast("Хорошая попытка! Реклама бессмертна 😈");
+    }
+    runawayBtn.addEventListener("mouseenter", dodge);
+    runawayBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      dodge();
+      showInfoModal("Хорошая попытка!", "Реклама «Мандарин-Бет» зашита в генетический код этого сайта. Зато она ничего не ломает!", [{ label: "Ладно, пусть висит", cls: "btn-primary" }]);
+    });
+
+    $("adBtn1").addEventListener("click", () => {
+      showInfoModal("🎅 Дед Мороз на связи", "Настоящей подкрутки нет — мы же за честную дружбу! (Но за комплимент Снегурочке можно повысить себе настроение.)", [{ label: "Понял!", cls: "btn-gold" }]);
+    });
+    $("closeMiniPopup").addEventListener("click", () => { $("miniPopup").classList.add("hidden"); });
+
+    // Дед-бот
+    const botReplies = [
+      "Хо-хо-хо! Я бы подсказал, но мои олени опять уронили сервер.",
+      "Надёжная схема: смотришь вишлист, добавляешь шоколадку — и ты легенда.",
+      "Если бюджет горит, дари сертификат и красиво завёрнутый мандарин!",
+      "Не спрашивай, кто тебе выпал — я заперт в браузере и сам ничего не знаю.",
+      "Закон 2027 года: если друг не написал вишлист, он автоматически получает носки.",
+      "Одобряю план! Только не забудь убрать ценник, как в прошлом году."
+    ];
+    $("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = $("chatInput").value.trim();
+      if (!text) return;
+      const log = $("chatLog");
+      const um = document.createElement("div");
+      um.className = "msg user";
+      um.textContent = "Ты: " + text;
+      log.appendChild(um);
+      $("chatInput").value = "";
+      setTimeout(() => {
+        const bm = document.createElement("div");
+        bm.className = "msg bot";
+        bm.textContent = "Дед-бот: " + botReplies[Math.floor(Math.random() * botReplies.length)];
+        log.appendChild(bm);
+        log.scrollTop = log.scrollHeight;
+      }, 320);
+      log.scrollTop = log.scrollHeight;
+    });
+
+    // ==================== НАСТРОЙКИ ТАБЛИЦЫ ====================
+    $("btnConfig").addEventListener("click", () => {
+      $("apiUrlInput").value = getActiveApiUrl();
+      $("apiTestStatus").textContent = API_URL
+        ? "Ссылка уже вшита прямо в код index.html."
+        : "Сейчас URL задаётся через память браузера (для друзей вшей его в const API_URL).";
+      $("configModal").classList.add("open");
+    });
+    $("btnCloseConfig").addEventListener("click", () => $("configModal").classList.remove("open"));
+    $("btnSaveApiUrl").addEventListener("click", async () => {
+      const url = $("apiUrlInput").value.trim();
+      if (!url.startsWith("https://script.google.com/")) {
+        $("apiTestStatus").textContent = "Похоже, это не ссылка Apps Script (должна начинаться с https://script.google.com/... и кончаться на /exec).";
+        return;
+      }
+      $("apiTestStatus").textContent = "Проверяю соединение...";
+      const res = await apiCall("GET", null, url);
+      if (!res.ok) {
+        $("apiTestStatus").textContent = "Ошибка: " + res.error;
+        return;
+      }
+      localStorage.setItem(LS_API_KEY, url);
+      currentSession = null;
+      saveSession();
+      $("apiTestStatus").textContent = `Успех! Найдено участников: ${res.count}.`;
+      toast("Таблица подключена! 🚀", "ok");
+      await refreshState(true);
+    });
+    $("btnClearApiUrl").addEventListener("click", async () => {
+      localStorage.removeItem(LS_API_KEY);
+      currentSession = null;
+      saveSession();
+      $("configModal").classList.remove("open");
+      await refreshState(true);
+      toast("Включён локальный демо-режим.");
+    });
+
+    $("btnRefresh").addEventListener("click", () => refreshState(false));
+
+    // ==================== СНЕГ, КОНФЕТТИ, 8-БИТ ЗВУК ====================
+    let snowOn = true;
+    const canvas = $("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+    for (let i = 0; i < 65; i++) {
+      flakes.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2.6 + 1, s: Math.random() * 1.1 + 0.5 });
+    }
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowOn) {
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.s;
+          f.x += Math.sin(f.y * 0.015) * 0.4;
+          if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
+        }
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+    $("btnSnow").addEventListener("click", () => {
+      snowOn = !snowOn;
+      $("btnSnow").textContent = "❄️ Снег: " + (snowOn ? "ВКЛ" : "ВЫКЛ");
+    });
+
+    function launchConfetti(n = 60) {
+      const colors = ["#ff2ed1", "#00f5ff", "#aaff00", "#ffd400", "#ffffff"];
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.top = "-20px";
+        el.style.background = colors[i % colors.length];
+        el.style.animationDuration = (Math.random() * 1.8 + 1.5) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+    }
+
+    let soundOn = false;
+    let audioCtx = null;
+    let musicTimer = null;
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+    function playBeep(freq, dur = 0.08) {
+      if (!soundOn) return;
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.value = freq;
+      gain.gain.value = 0.04;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+    function playWinFanfare() {
+      if (!soundOn) return;
+      [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playBeep(f, 0.14), i * 110));
+    }
+    // 8-битный Jingle Bells (припев)
+    const jingleNotes = [
+      [659,180],[659,180],[659,360],[659,180],[659,180],[659,360],
+      [659,180],[784,180],[523,240],[587,120],[659,500]
+    ];
+    let jIdx = 0;
+    function startMusic() {
+      if (musicTimer) return;
+      const step = () => {
+        if (!soundOn) { musicTimer = null; return; }
+        const [f, ms] = jingleNotes[jIdx % jingleNotes.length];
+        playBeep(f, ms / 1400);
+        jIdx++;
+        musicTimer = setTimeout(step, ms + 40);
+      };
+      step();
+    }
+    $("btnSound").addEventListener("click", () => {
+      soundOn = !soundOn;
+      $("btnSound").textContent = "🔊 Звук: " + (soundOn ? "ВКЛ" : "ВЫКЛ");
+      if (soundOn) { ensureAudio(); startMusic(); }
+    });
+
+    // ==================== СТАРТ ====================
+    try {
+      const saved = localStorage.getItem(LS_SESSION_KEY);
+      if (saved) currentSession = JSON.parse(saved);
+    } catch (e) {}
+
+    refreshState(true);
+    setInterval(() => {
+      if (document.visibilityState === "visible") refreshState(true);
+    }, 25000);
+  </script>
+</body>
+</html>
